@@ -84,3 +84,38 @@ func (s *SkipList[K, V]) findPrev(key K) []*node[K, V] {
 	return prev
 }
 
+// randomLevel promotes with probability p up to the tower height.
+func (s *SkipList[K, V]) randomLevel() int {
+	level := 1
+	for s.rnd.Float64() < s.prob {
+		level++
+	}
+	return level
+}
+
+// Put inserts or replaces key, returning the previous value and whether it
+// was replaced.
+func (s *SkipList[K, V]) Put(key K, value V) (V, bool) {
+	prev := s.findPrev(key)
+	if candidate := prev[0].next[0]; candidate != nil && candidate.key == key {
+		old := candidate.value
+		candidate.value = value
+		return old, true
+	}
+
+	level := s.randomLevel()
+	if level > s.level {
+		s.level = level
+	}
+
+	n := &node[K, V]{key: key, value: value, next: make([]*node[K, V], level)}
+	for i := 0; i < level; i++ {
+		n.next[i] = prev[i].next[i]
+		prev[i].next[i] = n
+	}
+	s.length++
+
+	var zero V
+	return zero, false
+}
+
