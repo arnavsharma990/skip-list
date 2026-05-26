@@ -68,3 +68,19 @@ func New[K cmp.Ordered, V any](opts ...Option) *SkipList[K, V] {
 	}
 }
 
+// findPrev returns, for every level, the last node whose key is < key.
+func (s *SkipList[K, V]) findPrev(key K) []*node[K, V] {
+	prev := make([]*node[K, V], s.maxLevel)
+	x := s.head
+	for i := s.level - 1; i >= 0; i-- {
+		for x.next[i] != nil && x.next[i].key < key {
+			x = x.next[i]
+		}
+		prev[i] = x
+	}
+	for i := s.level; i < s.maxLevel; i++ {
+		prev[i] = s.head
+	}
+	return prev
+}
+
