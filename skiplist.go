@@ -119,3 +119,18 @@ func (s *SkipList[K, V]) Put(key K, value V) (V, bool) {
 	return zero, false
 }
 
+// Get returns the value stored for key.
+func (s *SkipList[K, V]) Get(key K) (V, bool) {
+	x := s.head
+	for i := s.level - 1; i >= 0; i-- {
+		for x.next[i] != nil && x.next[i].key < key {
+			x = x.next[i]
+		}
+	}
+	if candidate := x.next[0]; candidate != nil && candidate.key == key {
+		return candidate.value, true
+	}
+	var zero V
+	return zero, false
+}
+
