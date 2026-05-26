@@ -14,3 +14,57 @@ type node[K cmp.Ordered, V any] struct {
 	next  []*node[K, V]
 }
 
+const (
+	defaultMaxLevel    = 16
+	defaultProbability = 0.25
+)
+
+// Option configures a SkipList.
+type Option func(*settings)
+
+type settings struct {
+	maxLevel    int
+	probability float64
+	seed        int64
+}
+
+// WithMaxLevel caps the tower height.
+func WithMaxLevel(level int) Option {
+	return func(s *settings) { s.maxLevel = level }
+}
+
+// WithProbability sets the promotion chance per level.
+func WithProbability(p float64) Option {
+	return func(s *settings) { s.probability = p }
+}
+
+// WithSeed makes level promotion deterministic.
+func WithSeed(seed int64) Option {
+	return func(s *settings) { s.seed = seed }
+}
+
+// SkipList is an ordered map backed by a probabilistic skip list.
+type SkipList[K cmp.Ordered, V any] struct {
+	head     *node[K, V]
+	level    int
+	length   int
+	maxLevel int
+	prob     float64
+	rnd      *rand.Rand
+}
+
+// New returns an empty skip list.
+func New[K cmp.Ordered, V any](opts ...Option) *SkipList[K, V] {
+	cfg := settings{maxLevel: defaultMaxLevel, probability: defaultProbability, seed: 1}
+	for _, opt := range opts {
+		opt(&cfg)
+	}
+	return &SkipList[K, V]{
+		head:     &node[K, V]{next: make([]*node[K, V], cfg.maxLevel)},
+		level:    1,
+		maxLevel: cfg.maxLevel,
+		prob:     cfg.probability,
+		rnd:      rand.New(rand.NewSource(cfg.seed)),
+	}
+}
+
