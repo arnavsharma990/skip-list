@@ -36,3 +36,19 @@ func TestGet(t *testing.T) {
 	}
 }
 
+func TestDelete(t *testing.T) {
+	s := New[int, string]()
+	s.Put(1, "a")
+	s.Put(2, "b")
+
+	if v, ok := s.Delete(2); !ok || v != "b" {
+		t.Fatalf("Delete(2) = %q, %v", v, ok)
+	}
+	if _, ok := s.Get(2); ok {
+		t.Fatal("deleted key is still present")
+	}
+	if _, ok := s.Delete(2); ok {
+		t.Fatal("second delete reported a removal")
+	}
+}
+
