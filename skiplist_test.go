@@ -52,3 +52,16 @@ func TestDelete(t *testing.T) {
 	}
 }
 
+func TestLen(t *testing.T) {
+	s := New[int, int]()
+	for i := 0; i < 50; i++ {
+		s.Put(i, i)
+	}
+	s.Delete(0)
+	s.Delete(1)
+
+	if got := s.Len(); got != 48 {
+		t.Fatalf("Len() = %d, want 48", got)
+	}
+}
+
