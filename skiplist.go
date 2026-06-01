@@ -134,3 +134,22 @@ func (s *SkipList[K, V]) Get(key K) (V, bool) {
 	return zero, false
 }
 
+// Delete removes key and returns its value when present.
+func (s *SkipList[K, V]) Delete(key K) (V, bool) {
+	prev := s.findPrev(key)
+	target := prev[0].next[0]
+	if target == nil || target.key != key {
+		var zero V
+		return zero, false
+	}
+
+	for i := 0; i < len(target.next); i++ {
+		prev[i].next[i] = target.next[i]
+	}
+	for s.level > 1 && s.head.next[s.level-1] == nil {
+		s.level--
+	}
+	s.length--
+	return target.value, true
+}
+
