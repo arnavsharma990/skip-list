@@ -153,3 +153,8 @@ func (s *SkipList[K, V]) Delete(key K) (V, bool) {
 	return target.value, true
 }
 
+// Len reports the number of stored entries.
+func (s *SkipList[K, V]) Len() int {
+	return s.length
+}
+
