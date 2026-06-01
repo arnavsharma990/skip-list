@@ -65,3 +65,15 @@ func TestLen(t *testing.T) {
 	}
 }
 
+func TestOptions(t *testing.T) {
+	s := New[int, int](WithMaxLevel(2), WithProbability(0.5), WithSeed(7))
+	for i := 0; i < 100; i++ {
+		s.Put(i, i*10)
+	}
+	for i := 0; i < 100; i++ {
+		if v, ok := s.Get(i); !ok || v != i*10 {
+			t.Fatalf("Get(%d) = %d, %v", i, v, ok)
+		}
+	}
+}
+
