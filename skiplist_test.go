@@ -23,3 +23,16 @@ func TestPutAndOrder(t *testing.T) {
 	}
 }
 
+func TestGet(t *testing.T) {
+	s := New[int, string]()
+	s.Put(1, "a")
+	s.Put(2, "b")
+
+	if v, ok := s.Get(2); !ok || v != "b" {
+		t.Fatalf("Get(2) = %q, %v", v, ok)
+	}
+	if _, ok := s.Get(9); ok {
+		t.Fatal("Get(9) found a missing key")
+	}
+}
+
