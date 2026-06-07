@@ -158,3 +158,32 @@ func (s *SkipList[K, V]) Len() int {
 	return s.length
 }
 
+// Iterator walks entries in key order.
+type Iterator[K cmp.Ordered, V any] struct {
+	current *node[K, V]
+}
+
+// Iterator returns an iterator positioned before the first entry.
+func (s *SkipList[K, V]) Iterator() *Iterator[K, V] {
+	return &Iterator[K, V]{current: s.head}
+}
+
+// Next advances to the next entry, reporting whether one exists.
+func (it *Iterator[K, V]) Next() bool {
+	if it.current == nil {
+		return false
+	}
+	it.current = it.current.next[0]
+	return it.current != nil
+}
+
+// Key returns the current key.
+func (it *Iterator[K, V]) Key() K {
+	return it.current.key
+}
+
+// Value returns the current value.
+func (it *Iterator[K, V]) Value() V {
+	return it.current.value
+}
+
