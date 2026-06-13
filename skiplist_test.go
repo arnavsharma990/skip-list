@@ -93,3 +93,18 @@ func TestIterator(t *testing.T) {
 	}
 }
 
+func TestRange(t *testing.T) {
+	s := New[int, int]()
+	for i := 0; i < 10; i++ {
+		s.Put(i, i*i)
+	}
+
+	got := s.Range(3, 5)
+	if len(got) != 3 || got[0].Key != 3 || got[2].Value != 25 {
+		t.Fatalf("Range(3, 5) = %v", got)
+	}
+	if got := s.Range(20, 30); len(got) != 0 {
+		t.Fatalf("Range(20, 30) = %v, want empty", got)
+	}
+}
+
