@@ -77,3 +77,19 @@ func TestOptions(t *testing.T) {
 	}
 }
 
+func TestIterator(t *testing.T) {
+	s := New[int, string]()
+	for _, key := range []int{5, 1, 4, 2, 3} {
+		s.Put(key, "v")
+	}
+
+	var keys []int
+	it := s.Iterator()
+	for it.Next() {
+		keys = append(keys, it.Key())
+	}
+	if !slices.Equal(keys, []int{1, 2, 3, 4, 5}) {
+		t.Fatalf("iterator order = %v", keys)
+	}
+}
+
