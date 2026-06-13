@@ -187,3 +187,24 @@ func (it *Iterator[K, V]) Value() V {
 	return it.current.value
 }
 
+// Pair is one key/value entry.
+type Pair[K cmp.Ordered, V any] struct {
+	Key   K
+	Value V
+}
+
+// Range returns the entries with from <= key <= to in order.
+func (s *SkipList[K, V]) Range(from, to K) []Pair[K, V] {
+	var out []Pair[K, V]
+	for it := s.Iterator(); it.Next(); {
+		if it.Key() < from {
+			continue
+		}
+		if it.Key() > to {
+			break
+		}
+		out = append(out, Pair[K, V]{Key: it.Key(), Value: it.Value()})
+	}
+	return out
+}
+
