@@ -108,3 +108,12 @@ func TestRange(t *testing.T) {
 	}
 }
 
+func TestMaxLevelCap(t *testing.T) {
+	s := New[int, int](WithMaxLevel(1), WithProbability(1))
+	s.Put(1, 1)
+
+	if s.level != 1 {
+		t.Fatalf("level = %d, want 1", s.level)
+	}
+}
+
