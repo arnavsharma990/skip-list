@@ -87,7 +87,7 @@ func (s *SkipList[K, V]) findPrev(key K) []*node[K, V] {
 // randomLevel promotes with probability p up to the tower height.
 func (s *SkipList[K, V]) randomLevel() int {
 	level := 1
-	for s.rnd.Float64() < s.prob {
+	for level < s.maxLevel && s.rnd.Float64() < s.prob {
 		level++
 	}
 	return level
