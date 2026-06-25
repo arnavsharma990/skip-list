@@ -208,3 +208,8 @@ func (s *SkipList[K, V]) Range(from, to K) []Pair[K, V] {
 	return out
 }
 
+// Contains reports whether key is present.
+func (s *SkipList[K, V]) Contains(key K) bool {
+	_, ok := s.Get(key)
+	return ok
+}
