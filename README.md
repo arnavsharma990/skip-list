@@ -20,3 +20,13 @@ value, ok := s.Get("delta") // 4, true
 - `skiplist.go` - implementation
 - `skiplist_test.go` - tests and benchmarks
 
+## Complexity
+
+| Operation | Expected |
+| --- | --- |
+| Get / Put / Delete / Contains | O(log n) |
+| Iterator / Range | O(n) |
+
+Tower height is capped at `WithMaxLevel` (16 by default) and promotion uses
+`WithProbability` (0.25 by default), so the expected number of comparisons per
+level stays constant.
