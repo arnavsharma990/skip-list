@@ -117,3 +117,12 @@ func TestMaxLevelCap(t *testing.T) {
 	}
 }
 
+func TestContains(t *testing.T) {
+	s := New[string, int]()
+	s.Put("x", 1)
+
+	if !s.Contains("x") || s.Contains("y") {
+		t.Fatal("Contains returned the wrong answer")
+	}
+}
+
