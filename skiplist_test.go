@@ -126,3 +126,21 @@ func TestContains(t *testing.T) {
 	}
 }
 
+func BenchmarkPut(b *testing.B) {
+	s := New[int, int]()
+	for i := 0; i < b.N; i++ {
+		s.Put(i, i)
+	}
+}
+
+func BenchmarkGet(b *testing.B) {
+	s := New[int, int]()
+	for i := 0; i < 10_000; i++ {
+		s.Put(i, i)
+	}
+
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		s.Get(i % 10_000)
+	}
+}
